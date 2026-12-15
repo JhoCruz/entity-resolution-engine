@@ -1,6 +1,6 @@
 # Entity Resolution Engine
 
-![Comparação local de registros com decisões e evidências rastreáveis](docs/images/project-banner.svg)
+![Comparação local de registros com decisões e evidências rastreáveis](docs/images/project-banner.pt-BR.svg)
 
 [![CI](https://github.com/JhoCruz/entity-resolution-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/JhoCruz/entity-resolution-engine/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB.svg)](https://www.python.org/)
@@ -76,7 +76,7 @@ encontrados apenas pela data continuam em revisão. [Guia de calibração](docs/
 
 ## Dois casos da demonstração
 
-[![Dois pares de registros fictícios ilustram um vínculo automático e um caso enviado para revisão](docs/images/matching-example.svg)](docs/images/matching-example.svg)
+[![Dois pares de registros fictícios ilustram um vínculo automático e um caso enviado para revisão](docs/images/matching-example.pt-BR.svg)](docs/images/matching-example.pt-BR.svg)
 
 | Par de registros fictícios | Evidência | Decisão |
 | --- | --- | --- |

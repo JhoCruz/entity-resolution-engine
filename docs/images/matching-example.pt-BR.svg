@@ -1,0 +1,92 @@
+<svg xml:lang="pt-BR" xmlns="http://www.w3.org/2000/svg" width="1100" height="856" viewBox="0 0 1100 856" role="img" aria-labelledby="title desc">
+  <title id="title">Dois pares fictícios, duas decisões explicáveis</title>
+  <desc id="desc">A-001 e B-001 têm identificadores, nomes e datas de nascimento iguais após a normalização; a regra exata aceita o vínculo. A-001 e V-001 têm nomes parecidos e identificadores diferentes; a similaridade ponderada é 0,6263 e a política padrão pede revisão. Todos os registros são fictícios.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    </marker>
+    <filter id="panel-shadow" x="-5%" y="-10%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="7" flood-color="#122541" flood-opacity=".04"/>
+    </filter>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172235; }
+      .title { font-size: 38px; font-weight: 700; fill: #fff; }
+      .subtitle { font-size: 17px; fill: #d7e5f4; }
+      .panel { fill: #fff; stroke: #dce4ef; filter: url(#panel-shadow); }
+      .section { font-size: 20px; font-weight: 700; }
+      .label { font-size: 13px; font-weight: 700; letter-spacing: 1px; fill: #4b5d74; }
+      .body { font-size: 17px; }
+      .value { font-size: 16px; font-family: Consolas, 'Courier New', monospace; }
+      .small { font-size: 15px; fill: #4b5d74; }
+      .status { font-size: 26px; font-weight: 700; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1100" height="856" fill="#f5f7fb"/>
+  <rect width="1100" height="120" fill="#11233f"/>
+  <text x="44" y="56" class="title">Dois pares, duas decisões explicáveis</text>
+  <text x="44" y="86" class="subtitle">Registros fictícios dos exemplos · Política padrão · Sem calibração</text>
+
+  <g transform="translate(0 36)">
+    <rect x="24" y="108" width="1052" height="282" rx="12" class="panel"/>
+    <text x="44" y="145" class="section">01 / Identificador exato com evidência adicional</text>
+    <text x="44" y="178" class="label">DADOS ORIGINAIS</text>
+    <text x="44" y="212" class="body" font-weight="700">A-001 · CSV</text>
+    <text x="240" y="212" class="body" font-weight="700">B-001 · Excel</text>
+    <text x="44" y="243" class="value">Ana Souza</text>
+    <text x="240" y="243" class="value">ANA SOUZA</text>
+    <text x="44" y="274" class="value">SYN-559444-1</text>
+    <text x="240" y="274" class="value">SYN5594441</text>
+    <text x="44" y="305" class="value">1995-06-08</text>
+    <text x="240" y="305" class="value">1995-06-08</text>
+    <text x="44" y="351" class="small">Originais disponíveis na auditoria completa.</text>
+
+    <path d="M425,264 H457" class="flow"/>
+    <text x="480" y="178" class="label">APÓS A NORMALIZAÇÃO</text>
+    <text x="480" y="223" class="body">Nome: igual</text>
+    <text x="480" y="256" class="body">Identificador: igual e único</text>
+    <text x="480" y="289" class="body">Nascimento: igual</text>
+    <text x="480" y="335" class="small">Nota de cada campo: 1,0</text>
+    <text x="480" y="357" class="small">Regra exata; nota geral: null</text>
+    <path d="M776,264 H808" class="flow"/>
+
+    <rect x="830" y="192" width="222" height="166" rx="12" fill="#e9f6ef" stroke="#b6ddc5"/>
+    <text x="850" y="229" class="status" style="fill:#17633f">VÍNCULO</text>
+    <text x="850" y="263" class="small" style="fill:#17633f">exact_identifier</text>
+    <text x="850" y="288" class="small" style="fill:#17633f">supporting_field</text>
+    <text x="850" y="330" class="body">Aceito pela regra</text>
+
+    <rect x="24" y="410" width="1052" height="304" rx="12" class="panel"/>
+    <text x="44" y="447" class="section">02 / Nome parecido, identificador diferente</text>
+    <text x="44" y="480" class="label">DADOS ORIGINAIS</text>
+    <text x="44" y="514" class="body" font-weight="700">A-001 · CSV</text>
+    <text x="240" y="514" class="body" font-weight="700">V-001 · CSV</text>
+    <text x="44" y="545" class="value">Ana Souza</text>
+    <text x="240" y="545" class="value">Ana Souzax</text>
+    <text x="44" y="576" class="value">SYN-559444-1</text>
+    <text x="240" y="576" class="value">SYN-UNLINKED-01</text>
+    <text x="44" y="607" class="value">1995-06-08</text>
+    <text x="240" y="607" class="value">1995-06-08</text>
+    <text x="44" y="654" class="small">Chave: primeiro nome + inicial final</text>
+    <text x="44" y="677" class="small">Ambos compartilham “ana” + “s”.</text>
+
+    <path d="M425,566 H457" class="flow"/>
+    <text x="480" y="480" class="label">NOTA DO CAMPO × PESO</text>
+    <text x="480" y="525" class="body">Nome: 0,9474 × 0,45</text>
+    <text x="480" y="558" class="body">Identificador: 0 × 0,35</text>
+    <text x="480" y="591" class="body">Nascimento: 1 × 0,20</text>
+    <text x="480" y="637" class="small">Similaridade ponderada: 0,6263</text>
+    <text x="480" y="661" class="small">Arredondada nesta ilustração</text>
+    <path d="M776,566 H808" class="flow"/>
+
+    <rect x="830" y="494" width="222" height="188" rx="12" fill="#fff4df" stroke="#ecd19b"/>
+    <text x="850" y="531" class="status" style="fill:#805614">REVISÃO</text>
+    <text x="850" y="565" class="small" style="fill:#805614">uncalibrated_score</text>
+    <text x="850" y="590" class="small" style="fill:#805614">identifier_conflict</text>
+    <text x="850" y="632" class="body">Requer conferência</text>
+    <text x="850" y="658" class="small">Sem vínculo automático</text>
+
+    <text x="44" y="754" class="body" font-weight="700">Uma nota de similaridade não é uma probabilidade de identidade.</text>
+    <text x="44" y="783" class="small">Candidatos aproximados vão para revisão por padrão. Pares não selecionados seguem sem avaliação.</text>
+  </g>
+</svg>
