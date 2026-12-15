@@ -1,5 +1,7 @@
 # Entity Resolution Engine
 
+![Comparação local de registros com decisões e evidências rastreáveis](docs/images/project-banner.svg)
+
 [![CI](https://github.com/JhoCruz/entity-resolution-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/JhoCruz/entity-resolution-engine/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB.svg)](https://www.python.org/)
 [![Licença MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -8,9 +10,35 @@ O Entity Resolution Engine cruza dois arquivos, em CSV ou Excel (`.xlsx`), para
 encontrar registros que podem pertencer à mesma pessoa. Ele roda localmente pelo
 terminal e gera relatórios com as evidências de cada decisão.
 
-[Read in English](README.md) · [Como rodar](#como-rodar) · [Dois casos da demonstração](#dois-casos-da-demonstração)
+[Read in English](README.md) · [Como rodar](#como-rodar) · [Demonstração](#dois-casos-da-demonstração) · [Arquitetura](docs/ARCHITECTURE.md) · [Testes](CONTRIBUTING.md#required-checks)
 
-[![Dois pares de registros fictícios ilustram um vínculo automático e um caso enviado para revisão](docs/images/matching-example.svg)](docs/images/matching-example.svg)
+| Entrada | Interface | Saída |
+| --- | --- | --- |
+| CSV e Excel (`.xlsx`) | CLI local em Python | Decisões, evidências por campo e relatórios para revisão |
+
+## Como rodar
+
+Instale Python 3.12 ou superior e o [uv](https://docs.astral.sh/uv/). Em seguida,
+rode os comandos no terminal.
+
+```bash
+git clone https://github.com/JhoCruz/entity-resolution-engine.git
+cd entity-resolution-engine
+uv sync --locked
+uv run entity-resolution-engine doctor
+uv run entity-resolution-engine inspect --config examples/basic-job.toml
+uv run entity-resolution-engine reconcile --config examples/basic-job.toml --output reports/exact
+uv run entity-resolution-engine reconcile --config examples/name-variants-job.toml --output reports/variants
+```
+
+Os dados fictícios já estão no repositório. O comando `inspect` confere as fontes
+e o mapeamento antes da comparação. Para repetir `reconcile`, escolha um caminho
+de saída novo, como `reports/exact-2`.
+
+| Configuração | Arquivos | Pares selecionados | Vínculos automáticos | Pares em revisão |
+| --- | --- | ---: | ---: | ---: |
+| `basic-job.toml` | CSV e Excel | 4 de 16 | 4 | 0 |
+| `name-variants-job.toml` | Dois CSVs | 2 de 8 | 0 | 2 |
 
 ## Que problema o projeto resolve
 
@@ -48,6 +76,8 @@ encontrados apenas pela data continuam em revisão. [Guia de calibração](docs/
 
 ## Dois casos da demonstração
 
+[![Dois pares de registros fictícios ilustram um vínculo automático e um caso enviado para revisão](docs/images/matching-example.svg)](docs/images/matching-example.svg)
+
 | Par de registros fictícios | Evidência | Decisão |
 | --- | --- | --- |
 | `A-001` e `B-001` | `Ana Souza` e `ANA SOUZA` ficam iguais após a normalização. Os identificadores `SYN-559444-1` e `SYN5594441` também ficam iguais, e a data de nascimento coincide. | Vínculo automático (`match`) |
@@ -56,30 +86,6 @@ encontrados apenas pela data continuam em revisão. [Guia de calibração](docs/
 O segundo par tem pontuação ponderada de aproximadamente **0,63**. O relatório
 registra a divergência com o motivo `identifier_conflict`. O passo a passo traz
 as notas e os pesos de cada campo. [Exemplo completo](docs/EXAMPLE_WALKTHROUGH.md)
-
-## Como rodar
-
-Instale Python 3.12 ou superior e o [uv](https://docs.astral.sh/uv/). Em seguida,
-rode os comandos no terminal.
-
-```bash
-git clone https://github.com/JhoCruz/entity-resolution-engine.git
-cd entity-resolution-engine
-uv sync --locked
-uv run entity-resolution-engine doctor
-uv run entity-resolution-engine inspect --config examples/basic-job.toml
-uv run entity-resolution-engine reconcile --config examples/basic-job.toml --output reports/exact
-uv run entity-resolution-engine reconcile --config examples/name-variants-job.toml --output reports/variants
-```
-
-Os dados fictícios já estão no repositório. O comando `inspect` confere as fontes
-e o mapeamento antes da comparação. Para repetir `reconcile`, escolha um caminho
-de saída novo, como `reports/exact-2`.
-
-| Configuração | Arquivos | Pares selecionados | Vínculos automáticos | Pares em revisão |
-| --- | --- | ---: | ---: | ---: |
-| `basic-job.toml` | CSV e Excel | 4 de 16 | 4 | 0 |
-| `name-variants-job.toml` | Dois CSVs | 2 de 8 | 0 | 2 |
 
 ## Como ler os relatórios
 
