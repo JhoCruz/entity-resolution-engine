@@ -1,5 +1,7 @@
 # Entity Resolution Engine
 
+![Local record matching with traceable match and review decisions](docs/images/project-banner.svg)
+
 [![CI](https://github.com/JhoCruz/entity-resolution-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/JhoCruz/entity-resolution-engine/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -8,33 +10,11 @@ Compare CSV and Excel files to find records that may refer to the same person. T
 keeps the evidence behind each decision and sends uncertain pairs to review. It runs locally
 through a command-line interface.
 
-[Português (Brasil)](README.pt-BR.md) · [Run locally](#run-it) · [Worked example](docs/EXAMPLE_WALKTHROUGH.md)
+[Português (Brasil)](README.pt-BR.md) · [Run locally](#run-it) · [Example](#see-the-result) · [Architecture](docs/ARCHITECTURE.md) · [Tests](CONTRIBUTING.md#required-checks)
 
-[![Two synthetic records traced from input to a match or review decision](docs/images/matching-example.svg)](docs/images/matching-example.svg)
-
-## Why this project
-
-This project connects my experience checking data in spreadsheets to my interest in data
-analysis and data science. I wanted to explore a practical question: what evidence is
-enough to say that records in two different files describe the same person?
-
-The workflow starts with simple identifier rules, then uses name and date keys to select
-additional pairs for comparison. Each result includes field scores and reasons so a person
-can check what happened. The local workflow also gives me a way to study the whole process,
-from the original files to a match or a case that needs review.
-
-One tradeoff matters throughout: limiting comparisons makes the workflow manageable, but can
-miss a true pair. Records that were never compared remain unresolved.
-
-## See the result
-
-The two illustrated cases come from the invented records in `examples/data/`. One pair has matching
-identifiers and supporting fields. The other has a similar name and the same date, but
-conflicting identifiers, so it needs review.
-
-Follow the [worked example](docs/EXAMPLE_WALKTHROUGH.md) for the inputs, actual component scores,
-commands, and a record-by-record explanation. The [first demo](docs/FIRST_DEMO.md) covers the
-complete example runs.
+| Inputs | Interface | Outputs |
+| --- | --- | --- |
+| CSV and Excel (`.xlsx`) | Local Python CLI | Decisions, field evidence, and review reports |
 
 ## Run it
 
@@ -57,6 +37,32 @@ To check the files and mappings before matching, run:
 ```bash
 uv run entity-resolution-engine inspect --config examples/basic-job.toml
 ```
+
+## Why this project
+
+This project connects my experience checking data in spreadsheets to my interest in data
+analysis and data science. I wanted to explore a practical question: what evidence is
+enough to say that records in two different files describe the same person?
+
+The workflow starts with simple identifier rules, then uses name and date keys to select
+additional pairs for comparison. Each result includes field scores and reasons so a person
+can check what happened. The local workflow also gives me a way to study the whole process,
+from the original files to a match or a case that needs review.
+
+One tradeoff matters throughout: limiting comparisons makes the workflow manageable, but can
+miss a true pair. Records that were never compared remain unresolved.
+
+## See the result
+
+[![Two synthetic records traced from input to a match or review decision](docs/images/matching-example.svg)](docs/images/matching-example.svg)
+
+The two illustrated cases come from the invented records in `examples/data/`. One pair has matching
+identifiers and supporting fields. The other has a similar name and the same date, but
+conflicting identifiers, so it needs review.
+
+Follow the [worked example](docs/EXAMPLE_WALKTHROUGH.md) for the inputs, actual component scores,
+commands, and a record-by-record explanation. The [first demo](docs/FIRST_DEMO.md) covers the
+complete example runs.
 
 ## How decisions are made
 
